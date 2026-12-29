@@ -51,8 +51,8 @@ dotnet ef database update
 dotnet run
 ```
 
-La API estará disponible en `http://localhost:5000`.  
-La documentación Swagger estará en `http://localhost:5000/swagger`.
+La API estará disponible en `http://localhost:5006`.  
+La documentación Swagger estará en `http://localhost:5006/swagger`.
 
 ## Endpoints
 
@@ -69,7 +69,7 @@ La documentación Swagger estará en `http://localhost:5000/swagger`.
 ### Crear un libro (POST)
 
 ```bash
-curl -X POST http://localhost:5000/api/libros \
+curl -X POST http://localhost:5006/api/libros \
   -H "Content-Type: application/json" \
   -d '{
     "titulo": "Clean Code",
@@ -82,7 +82,7 @@ curl -X POST http://localhost:5000/api/libros \
 ### Obtener todos los libros (GET)
 
 ```bash
-curl http://localhost:5000/api/libros
+curl http://localhost:5006/api/libros
 ```
 
 ## Modelo de datos
@@ -110,14 +110,16 @@ Las pruebas se encuentran en el proyecto `BibliotecaApi.Tests` y utilizan xUnit 
 
 ### Ejecutar las pruebas
 
+Desde la raíz del repositorio:
+
 ```bash
-cd BibliotecaApi.Tests
 dotnet test
 ```
 
-### Prueba implementada
+### Qué se prueba
 
-**`GetLibros_ReturnsSuccess`**: verifica que el endpoint `GET /api/libros` retorna HTTP 200 con la lista de libros correctamente, usando una base de datos en memoria con datos de prueba precargados.
+- **Endpoints** (`LibrosControllerTests` y `LibrosControllerCrudTests`): respuestas correctas de GET, POST, PUT y DELETE, y los casos de error (ID inexistente e ID que no coincide).
+- **Validaciones** (`LibroValidationTests`): formato de ISBN, rango del año y longitud máxima del título.
 
 ## Estructura del proyecto
 
@@ -134,5 +136,7 @@ BibliotecaApi/
 │   ├── appsettings.json
 │   └── Program.cs
 └── BibliotecaApi.Tests/
+    ├── LibroValidationTests.cs
+    ├── LibrosControllerCrudTests.cs
     └── LibrosControllerTests.cs
 ```
