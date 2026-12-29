@@ -1,4 +1,4 @@
-# BibliotecaApi
+# Biblioteca: API REST (.NET 8)
 
 API RESTful para la gestión de libros de biblioteca, desarrollada en .NET 8 con Entity Framework Core y SQL Server.
 
@@ -22,8 +22,8 @@ API RESTful para la gestión de libros de biblioteca, desarrollada en .NET 8 con
 ### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/danielzitellilab-sudo/BibliotecaApi.git
-cd BibliotecaApi
+git clone https://github.com/danielzitellilab-sudo/biblioteca-api-dotnet.git
+cd biblioteca-api-dotnet
 ```
 
 ### 2. Configurar la cadena de conexión
@@ -124,7 +124,7 @@ dotnet test
 ## Estructura del proyecto
 
 ```
-BibliotecaApi/
+biblioteca-api-dotnet/
 ├── BibliotecaApi.Api/
 │   ├── Controllers/
 │   │   └── LibrosController.cs
